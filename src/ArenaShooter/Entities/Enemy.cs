@@ -11,6 +11,8 @@ class Enemy
     public bool IsAlive { get; private set; } = true;
     public Vector2 Position => _position;
 
+    public Rectangle Bounds => new Rectangle((int)_position.X, (int) _position.Y, 28, 28);
+
     public Enemy(GraphicsDevice graphicsDevice, Vector2 spawnPosition)
     {
         _position = spawnPosition;
@@ -35,5 +37,10 @@ class Enemy
     public void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(_sprite, _position, new Rectangle(0, 0, 28, 28), Color.Red);
+    }
+
+    public void Kill()
+    {
+        IsAlive = false;
     }
 }

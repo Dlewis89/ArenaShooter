@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.Collections.Generic;
+using System.Diagnostics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -11,6 +12,7 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
 
     private InputSystem _input;
+    private CollisionSystem _collision;
     private ShootingSystem _shooting;
     private EnemySystem _enemies;
     private Player _player;
@@ -35,6 +37,7 @@ public class Game1 : Game
 
         // TODO: use this.Content to load your game content here
         _input = new InputSystem();
+        _collision = new CollisionSystem();
         _shooting = new ShootingSystem(GraphicsDevice);
         _enemies = new EnemySystem(GraphicsDevice);
         _player = new Player(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
@@ -58,6 +61,11 @@ public class Game1 : Game
             _player.Position,
             _input.AimDirection,
             _input.FireRequested
+        );
+
+        _collision.HandleBulletEnemyCollision(
+            (IList<Bullet>)_shooting.Bullets,
+            (IList<Enemy>)_enemies.Enemies
         );
 
         base.Update(gameTime);

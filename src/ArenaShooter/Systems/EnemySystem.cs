@@ -16,6 +16,8 @@ class EnemySystem
 
     private Rectangle _screenBounds;
 
+    public IReadOnlyList<Enemy> Enemies => _enemies;
+
     public EnemySystem(GraphicsDevice graphicsDevice)
     {
         _graphicsDevice = graphicsDevice;

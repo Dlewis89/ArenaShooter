@@ -14,6 +14,8 @@ class ShootingSystem
     private float _fireCooldown = 0.15f;
     private float _cooldownTimer = 0f;
 
+    public IReadOnlyList<Bullet> Bullets => _bullets;
+
     public ShootingSystem(GraphicsDevice graphicsDevice)
     {
         _graphicsDevice = graphicsDevice;
