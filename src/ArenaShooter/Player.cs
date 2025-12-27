@@ -38,4 +38,7 @@ class Player
     {
         spriteBatch.Draw(_sprite, _position, new Rectangle(0, 0, 32, 32), Color.White);
     }
+
+    public Vector2 Position => _position;
+
 }

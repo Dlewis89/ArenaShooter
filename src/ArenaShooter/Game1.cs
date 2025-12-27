@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System.Diagnostics;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -10,6 +11,7 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
 
     private InputSystem _input;
+    private ShootingSystem _shooting;
     private Player _player;
 
     public Game1()
@@ -32,12 +34,15 @@ public class Game1 : Game
 
         // TODO: use this.Content to load your game content here
         _input = new InputSystem();
+        _shooting = new ShootingSystem(GraphicsDevice);
         _player = new Player(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
     }
 
     protected override void Update(GameTime gameTime)
     {
-        _input.Update();
+        _input.Update(_player.Position);
+
+        Debug.WriteLine(_input.AimDirection);
 
         if(_input.ExitRequested)
         {
@@ -46,6 +51,13 @@ public class Game1 : Game
 
         // TODO: Add your update logic here
         _player.Update(gameTime, _input.Movement);
+
+        _shooting.Update(
+            gameTime,
+            _player.Position,
+            _input.AimDirection,
+            _input.FireRequested
+        );
 
         base.Update(gameTime);
     }
@@ -57,6 +69,7 @@ public class Game1 : Game
         // TODO: Add your drawing code here
         _spriteBatch.Begin();
         _player.Draw(_spriteBatch);
+        _shooting.Draw(_spriteBatch);
         _spriteBatch.End();
         base.Draw(gameTime);
     }
