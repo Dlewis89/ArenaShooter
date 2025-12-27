@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ArenaShooter")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+94cfa10973b06db0ceea1c10d3b008d30244b1f2")]
 [assembly: System.Reflection.AssemblyProductAttribute("ArenaShooter")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ArenaShooter")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

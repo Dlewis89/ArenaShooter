@@ -9,6 +9,7 @@ public class Game1 : Game
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
 
+    private InputSystem _input;
     private Player _player;
 
     public Game1()
@@ -30,16 +31,21 @@ public class Game1 : Game
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
         // TODO: use this.Content to load your game content here
+        _input = new InputSystem();
         _player = new Player(GraphicsDevice);
     }
 
     protected override void Update(GameTime gameTime)
     {
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+        _input.Update();
+
+        if(_input.ExitRequested)
+        {
             Exit();
+        }
 
         // TODO: Add your update logic here
-        _player.Update(gameTime);
+        _player.Update(gameTime, _input.Movement);
 
         base.Update(gameTime);
     }

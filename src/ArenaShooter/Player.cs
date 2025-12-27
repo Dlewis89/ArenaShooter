@@ -24,29 +24,11 @@ class Player
         _speed = 100;
     }
 
-    public void Update(GameTime gameTime)
+    public void Update(GameTime gameTime, Vector2 movement)
     {
         _currentKeyboardState = Keyboard.GetState();
 
-        if (_currentKeyboardState.IsKeyDown(Keys.A))
-        {
-            _position.X -= _speed * (float) gameTime.ElapsedGameTime.TotalSeconds;
-        }
-
-        if (_currentKeyboardState.IsKeyDown(Keys.D))
-        {
-            _position.X += _speed * (float) gameTime.ElapsedGameTime.TotalSeconds;
-        }
-
-        if (_currentKeyboardState.IsKeyDown(Keys.W))
-        {
-            _position.Y -= _speed * (float) gameTime.ElapsedGameTime.TotalSeconds;
-        }
-
-        if (_currentKeyboardState.IsKeyDown(Keys.S))
-        {
-            _position.Y += _speed * (float) gameTime.ElapsedGameTime.TotalSeconds;
-        }
+        _position += movement * _speed * (float) gameTime.ElapsedGameTime.TotalSeconds; 
     }
     public void Draw(SpriteBatch spriteBatch)
     {
