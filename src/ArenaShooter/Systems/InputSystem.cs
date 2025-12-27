@@ -23,7 +23,6 @@ class InputSystem
 
         if (keyboard.IsKeyDown(Keys.W))
             movement.Y -= 1;
-        
 
         if (keyboard.IsKeyDown(Keys.S))
             movement.Y += 1;

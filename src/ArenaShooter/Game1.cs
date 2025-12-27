@@ -32,7 +32,7 @@ public class Game1 : Game
 
         // TODO: use this.Content to load your game content here
         _input = new InputSystem();
-        _player = new Player(GraphicsDevice);
+        _player = new Player(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
     }
 
     protected override void Update(GameTime gameTime)

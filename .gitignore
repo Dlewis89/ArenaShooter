@@ -1,0 +1,37 @@
+# =========================
+# .NET / C#
+# =========================
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========================
+# MonoGame / Content Pipeline
+# =========================
+Content/bin/
+Content/obj/
+*.mgcb.temp
+*.mgstats
+*.xnb
+
+# =========================
+# IDEs
+# =========================
+.vs/
+.vscode/
+.idea/
+*.code-workspace
+
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+*.log

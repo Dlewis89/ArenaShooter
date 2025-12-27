@@ -11,9 +11,10 @@ class Player
 
     private Texture2D _sprite;
 
-    private KeyboardState _currentKeyboardState;
+    private int _screenWidth;
+    private int _screenHeight;
 
-    public Player(GraphicsDevice graphicsDevice)
+    public Player(GraphicsDevice graphicsDevice, int screenWidth, int screenHeight)
     {
         _sprite = new Texture2D(graphicsDevice, 1, 1);
         _sprite.SetData(
@@ -22,13 +23,16 @@ class Player
         ]);
         _position = new Vector2(100, 100);
         _speed = 100;
+        _screenWidth = screenWidth;
+        _screenHeight = screenHeight;
     }
 
     public void Update(GameTime gameTime, Vector2 movement)
     {
-        _currentKeyboardState = Keyboard.GetState();
+        _position += movement * _speed * (float) gameTime.ElapsedGameTime.TotalSeconds;
 
-        _position += movement * _speed * (float) gameTime.ElapsedGameTime.TotalSeconds; 
+        _position.X = MathHelper.Clamp(_position.X, 0, _screenWidth - 32);
+        _position.Y = MathHelper.Clamp(_position.Y, 0, _screenHeight - 32);
     }
     public void Draw(SpriteBatch spriteBatch)
     {
