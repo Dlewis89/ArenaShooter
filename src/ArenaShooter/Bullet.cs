@@ -25,9 +25,12 @@ class Bullet
         ]);
     }
 
-    public void Update(GameTime gameTime)
+    public void Update(GameTime gameTime, Rectangle bounds)
     {
         _position += _direction * _speed * (float) gameTime.ElapsedGameTime.TotalSeconds;
+
+        if (!bounds.Contains(_position))
+            IsAlive = false;
     }
 
     public void Draw(SpriteBatch spriteBatch)
