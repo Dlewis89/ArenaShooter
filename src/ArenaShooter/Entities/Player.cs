@@ -8,6 +8,13 @@ namespace ArenaShooter;
 class Player
 {
     private int _health;
+    private bool _isInvulnerable;
+    private float _invulnerabilityTimer;
+    private const float InvulnerabilityDuration = 0.5f;
+
+    private Vector2 _knockbackVelocity;
+
+    private const float _knockbackStrength = 300f;
 
     private Vector2 _position;
     private float _speed;
@@ -40,24 +47,48 @@ class Player
 
     public void Update(GameTime gameTime, Vector2 movement)
     {
-        _position += movement * _speed * (float) gameTime.ElapsedGameTime.TotalSeconds;
+        float dt = (float) gameTime.ElapsedGameTime.TotalSeconds;
 
         _position.X = MathHelper.Clamp(_position.X, 0, _screenWidth - 32);
         _position.Y = MathHelper.Clamp(_position.Y, 0, _screenHeight - 32);
+
+        if (_isInvulnerable)
+        {
+            _invulnerabilityTimer -= dt;
+
+            if (_invulnerabilityTimer <= 0)
+                _isInvulnerable = false;
+        }
+
+        _position += _knockbackVelocity * dt;
+
+        _knockbackVelocity *= 0.85f;
+
+        if (_knockbackVelocity.LengthSquared() < 1f)
+            _knockbackVelocity = Vector2.Zero;
+
+        _position += movement * _speed * dt;
+
     }
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_sprite, _position, new Rectangle(0, 0, 32, 32), Color.White);
+        Color drawColor = _isInvulnerable ? Color.Red * 0.6f : Color.White;
+        spriteBatch.Draw(_sprite, _position, new Rectangle(0, 0, 32, 32), drawColor);
     }
 
     public Vector2 Position => _position;
 
-    public void TakeDamage(int amount)
+    public void TakeDamage(int amount, Vector2 hitDirection)
     {
-        if (!IsAlive)
+        if (!IsAlive || _isInvulnerable)
             return;
 
         _health -= amount;
+
+        _isInvulnerable = true;
+        _invulnerabilityTimer = InvulnerabilityDuration;
+
+        _knockbackVelocity = hitDirection * _knockbackStrength;
 
         if(_health <= 0)
             Die();

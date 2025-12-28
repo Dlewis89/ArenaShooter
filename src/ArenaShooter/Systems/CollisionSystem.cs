@@ -1,4 +1,6 @@
+using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+
 
 namespace ArenaShooter;
 
@@ -29,7 +31,12 @@ class CollisionSystem
         {
             if (enemy.Bounds.Intersects(player.Bounds))
             {
-                player.TakeDamage(1);
+                Vector2 direction = player.Position - enemy.Position;
+
+                if (direction != Vector2.Zero)
+                    direction.Normalize();
+
+                player.TakeDamage(1, direction);
                 enemy.Kill();
                 break;
             }
