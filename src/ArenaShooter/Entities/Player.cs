@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -6,6 +7,8 @@ namespace ArenaShooter;
 
 class Player
 {
+    private int _health;
+
     private Vector2 _position;
     private float _speed;
 
@@ -13,6 +16,12 @@ class Player
 
     private int _screenWidth;
     private int _screenHeight;
+
+    public int MaxHealth { get; private set; }
+    public bool IsAlive { get; private set; } = true;
+
+    public Rectangle Bounds => new Rectangle((int)_position.X, (int)_position.Y, 32, 32);
+
 
     public Player(GraphicsDevice graphicsDevice, int screenWidth, int screenHeight)
     {
@@ -25,6 +34,8 @@ class Player
         _speed = 100;
         _screenWidth = screenWidth;
         _screenHeight = screenHeight;
+        MaxHealth = 5;
+        _health = MaxHealth;
     }
 
     public void Update(GameTime gameTime, Vector2 movement)
@@ -40,5 +51,21 @@ class Player
     }
 
     public Vector2 Position => _position;
+
+    public void TakeDamage(int amount)
+    {
+        if (!IsAlive)
+            return;
+
+        _health -= amount;
+
+        if(_health <= 0)
+            Die();
+    }
+
+    private void Die()
+    {
+        IsAlive = false;
+    }
 
 }

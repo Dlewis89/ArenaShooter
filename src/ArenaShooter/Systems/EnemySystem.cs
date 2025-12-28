@@ -24,6 +24,15 @@ class EnemySystem
         _screenBounds = _graphicsDevice.Viewport.Bounds;
     }
 
+    public void CleanupDead()
+    {
+        for (int i = _enemies.Count - 1; i >= 0; i--)
+        {
+            if (!_enemies[i].IsAlive)
+                _enemies.RemoveAt(i);
+        }
+    }
+
     public void Update(GameTime gameTime, Vector2 playerPosition)
     {
         _spawnTimer -= (float) gameTime.ElapsedGameTime.TotalSeconds;
@@ -44,6 +53,12 @@ class EnemySystem
                 _enemies.RemoveAt(i);
             }
         }
+    }
+
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        foreach (var enemy in _enemies)
+            enemy.Draw(spriteBatch);
     }
 
     private void SpawnEnemy()
@@ -69,11 +84,5 @@ class EnemySystem
         }
 
         _enemies.Add( new Enemy(_graphicsDevice, spawnPosition));
-    }
-
-    public void Draw(SpriteBatch spriteBatch)
-    {
-        foreach (var enemy in _enemies)
-            enemy.Draw(spriteBatch);
     }
 }

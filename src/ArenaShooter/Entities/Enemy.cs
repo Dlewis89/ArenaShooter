@@ -55,7 +55,7 @@ class Enemy
             Kill();
     }
 
-    private void Kill()
+    public void Kill()
     {
         IsAlive = false;
     }

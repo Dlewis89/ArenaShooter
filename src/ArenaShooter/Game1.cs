@@ -53,7 +53,10 @@ public class Game1 : Game
         }
 
         // TODO: Add your update logic here
-        _player.Update(gameTime, _input.Movement);
+
+        if(_player.IsAlive)
+            _player.Update(gameTime, _input.Movement);
+
         _enemies.Update(gameTime, _player.Position);
 
         _shooting.Update(
@@ -67,6 +70,13 @@ public class Game1 : Game
             (IList<Bullet>)_shooting.Bullets,
             (IList<Enemy>)_enemies.Enemies
         );
+
+        _collision.HandleEnemyPlayerCollisions(
+            _player,
+            (IList<Enemy>)_enemies.Enemies
+        );
+
+        _enemies.CleanupDead();
 
         base.Update(gameTime);
     }

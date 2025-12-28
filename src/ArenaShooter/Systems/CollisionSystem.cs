@@ -19,4 +19,20 @@ class CollisionSystem
             }
         }
     }
+
+    public void HandleEnemyPlayerCollisions(Player player, IList<Enemy> enemies)
+    {
+        if (!player.IsAlive)
+            return;
+
+        foreach(var enemy in enemies)
+        {
+            if (enemy.Bounds.Intersects(player.Bounds))
+            {
+                player.TakeDamage(1);
+                enemy.Kill();
+                break;
+            }
+        }
+    }
 }
