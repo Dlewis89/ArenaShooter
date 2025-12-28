@@ -1,7 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
-using System.Diagnostics;
 
 namespace ArenaShooter;
 
@@ -45,8 +44,6 @@ class ShootingSystem
             if(!_bullets[i].IsAlive)
                 _bullets.RemoveAt(i);
         }
-
-        Debug.WriteLine(_bullets.Count);
     }
 
     public void Draw(SpriteBatch spriteBatch)

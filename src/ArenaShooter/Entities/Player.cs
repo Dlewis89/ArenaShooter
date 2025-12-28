@@ -7,15 +7,11 @@ namespace ArenaShooter;
 
 class Player
 {
+    private KnockbackReceiver _knockback = new KnockbackReceiver();
     private int _health;
     private bool _isInvulnerable;
     private float _invulnerabilityTimer;
     private const float InvulnerabilityDuration = 0.5f;
-
-    private Vector2 _knockbackVelocity;
-
-    private const float _knockbackStrength = 300f;
-
     private Vector2 _position;
     private float _speed;
 
@@ -57,12 +53,7 @@ class Player
                 _isInvulnerable = false;
         }
 
-        _position += _knockbackVelocity * dt;
-
-        _knockbackVelocity *= 0.85f;
-
-        if (_knockbackVelocity.LengthSquared() < 1f)
-            _knockbackVelocity = Vector2.Zero;
+        _position += _knockback.Update(dt);
 
         _position += movement * _speed * dt;
 
@@ -77,6 +68,11 @@ class Player
 
     public void TakeDamage(int amount, Vector2 hitDirection)
     {
+        TakeDamage(amount, hitDirection, _knockback.Strength);
+    }
+
+    public void TakeDamage(int amount, Vector2 hitDirection, float knockbackStrength)
+    {
         if (!IsAlive || _isInvulnerable)
             return;
 
@@ -85,7 +81,7 @@ class Player
         _isInvulnerable = true;
         _invulnerabilityTimer = InvulnerabilityDuration;
 
-        _knockbackVelocity = hitDirection * _knockbackStrength;
+        _knockback.Apply(hitDirection, knockbackStrength);
 
         if(_health <= 0)
             Die();

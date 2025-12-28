@@ -5,12 +5,9 @@ namespace ArenaShooter;
 
 class Enemy
 {
+    private KnockbackReceiver _knockback = new KnockbackReceiver();
     private int _health;
     public int MaxHealth { get; private set; }
-
-    private Vector2 _knockbackVelocity;
-    private const float _knockbackStrength = 300f;
-    private const float _minVelocitySquared = 1f;
     private float _speed;
     private Texture2D _sprite;
     public bool IsAlive { get; private set; } = true;
@@ -34,12 +31,7 @@ class Enemy
     {
         float dt = (float) gameTime.ElapsedGameTime.TotalSeconds;
 
-        Position += _knockbackVelocity * dt;
-
-        _knockbackVelocity *= 0.85f;
-
-        if (_knockbackVelocity.LengthSquared() < _minVelocitySquared)
-            _knockbackVelocity = Vector2.Zero;
+        Position += _knockback.Update(dt);
 
         Vector2 direction = targetPosition - Position;
 
@@ -59,13 +51,17 @@ class Enemy
 
     public void TakeDamage(int amount, Vector2 hitDirection)
     {
+        TakeDamage(amount, hitDirection, _knockback.Strength);
+    }
+
+    public void TakeDamage(int amount, Vector2 hitDirection, float knockbackStrength)
+    {
         if (!IsAlive)
             return;
         
         _health -= amount;
 
-        if (hitDirection != Vector2.Zero)
-            _knockbackVelocity = hitDirection * _knockbackStrength;
+       _knockback.Apply(hitDirection, knockbackStrength);
 
         if(_health <= 0)
             Kill();
