@@ -27,6 +27,8 @@ class Player
 
     public Rectangle Bounds => new Rectangle((int)_position.X, (int)_position.Y, 32, 32);
 
+    public bool IsVulnerable => _isInvulnerable;
+
 
     public Player(GraphicsDevice graphicsDevice, int screenWidth, int screenHeight)
     {
