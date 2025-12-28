@@ -36,6 +36,14 @@ class EnemySystem
 
         foreach (var enemy in _enemies)
             enemy.Update(gameTime, playerPosition);
+
+        for (int i = _enemies.Count - 1; i >= 0; i--)
+        {
+            if (!_enemies[i].IsAlive)
+            {
+                _enemies.RemoveAt(i);
+            }
+        }
     }
 
     private void SpawnEnemy()

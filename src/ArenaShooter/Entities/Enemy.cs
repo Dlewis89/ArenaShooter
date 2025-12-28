@@ -5,6 +5,8 @@ namespace ArenaShooter;
 
 class Enemy
 {
+    private int _health;
+    public int MaxHealth { get; private set; }
     private Vector2 _position;
     private float _speed;
     private Texture2D _sprite;
@@ -17,6 +19,9 @@ class Enemy
     {
         _position = spawnPosition;
         _speed = 80f;
+
+        MaxHealth = 3;
+        _health = MaxHealth;
 
         _sprite = new Texture2D(graphicsDevice, 1, 1);
         _sprite.SetData([
@@ -36,10 +41,21 @@ class Enemy
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_sprite, _position, new Rectangle(0, 0, 28, 28), Color.Red);
+        float healthPercentage = (float)_health / MaxHealth;
+        Color drawColor = Color.Lerp(Color.Black, Color.Red, healthPercentage);
+
+        spriteBatch.Draw(_sprite, _position, new Rectangle(0, 0, 28, 28), drawColor);
     }
 
-    public void Kill()
+    public void TakeDamage(int amount)
+    {
+        _health -= amount;
+
+        if(_health <= 0)
+            Kill();
+    }
+
+    private void Kill()
     {
         IsAlive = false;
     }

@@ -13,7 +13,7 @@ class CollisionSystem
                 if (bullets[j].Bounds.Intersects(enemies[i].Bounds))
                 {
                     bullets[j].Kill();
-                    enemies[i].Kill();
+                    enemies[i].TakeDamage(1);
                     break;
                 }
             }
