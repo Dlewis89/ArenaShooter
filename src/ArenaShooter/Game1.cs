@@ -16,6 +16,7 @@ public class Game1 : Game
     private ShootingSystem _shooting;
     private EnemySystem _enemies;
     private Player _player;
+    private HealthBar _healthBar;
 
     public Game1()
     {
@@ -41,6 +42,7 @@ public class Game1 : Game
         _shooting = new ShootingSystem(GraphicsDevice);
         _enemies = new EnemySystem(GraphicsDevice);
         _player = new Player(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
+        _healthBar = new HealthBar(_player, GraphicsDevice, new Vector2(20, 20), new Point(200, 20));
     }
 
     protected override void Update(GameTime gameTime)
@@ -90,6 +92,7 @@ public class Game1 : Game
         _player.Draw(_spriteBatch);
         _enemies.Draw(_spriteBatch);
         _shooting.Draw(_spriteBatch);
+        _healthBar.Draw(_spriteBatch);
         _spriteBatch.End();
         base.Draw(gameTime);
     }

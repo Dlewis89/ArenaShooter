@@ -20,6 +20,8 @@ class Player
     private int _screenWidth;
     private int _screenHeight;
 
+    public int Health => _health;
+
     public int MaxHealth { get; private set; }
     public bool IsAlive { get; private set; } = true;
 
