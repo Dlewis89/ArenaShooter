@@ -17,6 +17,8 @@ class Bullet
 
     public Rectangle Bounds => new Rectangle((int)_position.X, (int)_position.Y, _size - 2, _size - 2);
 
+    public Vector2 Position => _position;
+
     public Bullet(GraphicsDevice graphicsDevice, Vector2 position, Vector2 direction)
     {
         _position = position;

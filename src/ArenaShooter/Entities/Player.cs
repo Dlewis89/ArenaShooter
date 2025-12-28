@@ -33,10 +33,7 @@ class Player
     public Player(GraphicsDevice graphicsDevice, int screenWidth, int screenHeight)
     {
         _sprite = new Texture2D(graphicsDevice, 1, 1);
-        _sprite.SetData(
-        [
-            Color.AliceBlue
-        ]);
+        _sprite.SetData(new Color[] { Color.AliceBlue });
         _position = new Vector2(100, 100);
         _speed = 100;
         _screenWidth = screenWidth;
